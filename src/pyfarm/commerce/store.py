@@ -4,35 +4,12 @@ from __future__ import annotations
 
 import json
 from datetime import datetime, timezone
-from typing import TYPE_CHECKING, Any, Protocol
+from typing import TYPE_CHECKING, Any
+
+from pyfarm.core.storage import StorageBackend
 
 if TYPE_CHECKING:
-    try:
-        from pyfarm.storage.backend import StorageBackend
-    except ImportError:
-        StorageBackend = Any  # type: ignore[assignment,misc]
-
-
-class _StorageBackend(Protocol):
-    """Local mirror of StorageBackend protocol for runtime type-checking."""
-
-    async def insert_event(
-        self,
-        event_type: str,
-        event_kind: str,
-        message: str,
-        timestamp: datetime,
-        data: dict[str, Any] | None = None,
-    ) -> None: ...
-
-    async def get_events(
-        self,
-        grow_id: str,
-        start_time: datetime,
-        end_time: datetime,
-        event_kind: str | None = None,
-        limit: int | None = None,
-    ) -> list[dict[str, Any]]: ...
+    pass
 
 
 from pyfarm.commerce.calculator import compute_revenue, quality_distribution
@@ -47,7 +24,7 @@ class HarvestStore:
     be queried back via get_events().
     """
 
-    def __init__(self, storage: _StorageBackend) -> None:
+    def __init__(self, storage: StorageBackend) -> None:
         self._storage = storage
         self._counter: int = 0
 
