@@ -10,8 +10,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 dependencies = [
-    "pyfarm-core>=0.1.0",
-    "pyfarm-storage>=0.1.0",
+    "pyfarm-core[storage]>=0.1.0",
     "pyfarm-crops>=0.1.0",
     "pydantic>=2.0,<3.0",
 ]
